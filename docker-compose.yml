@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    build: .
+    command: bash
+    working_dir: /rails
+    volumes:
+      - .:/rails
+    ports:
+      - "3001:3000"
+    depends_on:
+      - db
+    tty: true
+    stdin_open: true
+    environment:
+      RAILS_ENV: development
+      SECRET_KEY_BASE: dummy_secret_key
+      DATABASE_HOST: db
+
+volumes:
+  pgdata:
